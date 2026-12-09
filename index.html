@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>塔羅抽牌</title>
+    <title>線上抽牌｜角爸塔羅</title>
+    <meta name="theme-color" content="#24122f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jb-theme.css">
 </head>
 <body>
     <!-- 使用者狀態列 -->
     <div class="user-bar" id="userBar">
+        <a class="jb-brand" href="https://jbtarot.com/"><img src="https://jbtarot.com/images/logo-qingyu.png" alt="" width="38" height="38">角爸塔羅 <small>線上抽牌</small></a>
         <div class="user-info" id="userInfo" style="display: none;">
             <span id="userName"></span>
             <button class="calendar-btn" onclick="showCalendar()">
@@ -36,7 +41,8 @@
     </div>
 
     <div class="container">
-        <h1>✨ 塔羅抽牌 ✨</h1>
+        <span class="jb-kick">JB TAROT・塔羅工具</span>
+        <h1>線上抽牌</h1>
         
         <section class="spread-entry" id="spreadEntry" aria-labelledby="spreadEntryTitle">
             <h2 id="spreadEntryTitle">用牌陣抽牌</h2>
@@ -464,6 +470,8 @@
             </div>
         </div>
     </div>
+
+    <footer class="jb-foot">© 2026 角爸塔羅・<a href="https://jbtarot.com/">回角爸塔羅</a>・和「占卜師模擬」共用同一個帳號</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/tarot-data.js"></script>

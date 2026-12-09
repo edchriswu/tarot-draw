@@ -1,0 +1,60 @@
+/* 角爸塔羅風格（2026-12-09）：跟 jbtarot.com 一致——芫荽體、深紫桌巾、金色重點、米白牌面卡片。
+   只覆蓋顏色、字體與幾個元件，版面沿用 style.css。 */
+:root {
+  --cloth: #24122f; --cloth2: #2e1840; --cloth3: #1a0c23;
+  --ink: #f1e8d6; --soft: #c3b5cc; --gold: #d9b25e; --gold2: #f2d593;
+  --card: #f3e9d3; --cardInk: #2b2228; --cardSoft: #5b524a; --line: rgba(217,178,94,.3);
+  --f: "Iansui", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+body {
+  font-family: var(--f); letter-spacing: .03em; color: var(--ink);
+  background: radial-gradient(ellipse 70% 500px at 50% 100%, #2b1538, transparent 70%), var(--cloth);
+  padding-top: 84px;
+}
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .06; background-image: radial-gradient(#fff .6px, transparent .7px); background-size: 4px 4px; }
+.container { position: relative; z-index: 1; }
+button, input, textarea, select { font-family: inherit; }
+
+/* 上方品牌列（跟 jbtarot.com 一樣） */
+.user-bar { justify-content: space-between; align-items: center; background: rgba(16,9,22,.88); border-bottom: 1px solid var(--line); height: 64px; padding: 0 max(20px, 4vw); }
+.jb-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 20px; white-space: nowrap; }
+.jb-brand img { width: 38px; height: 38px; }
+.jb-brand small { color: var(--gold); font-size: 14px; letter-spacing: .1em; }
+.login-btn, .logout-btn, .history-btn { font-family: var(--f); border-color: var(--gold) !important; color: var(--gold2) !important; border-radius: 999px !important; }
+
+h1 { font-family: var(--f); font-weight: 400; color: var(--ink); letter-spacing: .08em; text-shadow: none; }
+.jb-kick { display: block; color: var(--gold); font-size: 14px; letter-spacing: .3em; margin-bottom: 4px; text-align: center; }
+.mode-label { color: var(--soft); }
+
+/* 切換鈕：選中的是金色 */
+.deck-toggle, .mode-toggle { border-color: var(--line) !important; background: rgba(26,12,35,.5) !important; }
+.deck-btn, .mode-btn { color: var(--soft) !important; font-family: var(--f); }
+.deck-btn.active, .mode-btn.active, .mode-btn.active[data-mode="advice"] { background: var(--gold) !important; color: #1a0c23 !important; }
+.count-btn { border-color: var(--gold) !important; color: var(--gold2) !important; font-family: var(--f); }
+.count-btn.active { background: var(--gold) !important; color: #1a0c23 !important; }
+.draw-btn { background: var(--gold) !important; color: #1a0c23 !important; font-family: var(--f); font-weight: 400; letter-spacing: .3em; border-radius: 999px !important; box-shadow: 0 10px 24px -10px rgba(0,0,0,.8); }
+.draw-btn:hover { background: var(--gold2) !important; }
+.draw-btn.reset-mode { background: transparent !important; color: var(--gold2) !important; border: 1.5px solid var(--gold) !important; }
+
+/* 牌名、提示 */
+.card-name { font-family: var(--f); color: var(--ink); }
+.hover-hint { color: var(--soft); }
+
+/* 彈窗：桌巾紫＋金框 */
+.modal-content { background: linear-gradient(160deg, var(--cloth2), var(--cloth3)) !important; border: 1.5px solid var(--gold) !important; border-radius: 16px !important; color: var(--ink); }
+.modal-content h2 { color: var(--gold2) !important; font-weight: 400; font-family: var(--f); }
+.submit-btn { background: var(--gold) !important; color: #1a0c23 !important; border-radius: 999px !important; font-family: var(--f); }
+.google-btn { border-radius: 999px !important; font-family: var(--f); }
+.login-form input { border-color: var(--line) !important; background: rgba(0,0,0,.25) !important; font-size: 16px; }
+
+/* 「用牌陣抽牌」：米白牌面卡片 */
+.spread-entry { background: var(--card) !important; color: var(--cardInk); border: 0 !important; border-radius: 14px; box-shadow: 0 16px 30px -14px rgba(0,0,0,.85), inset 0 0 0 1px rgba(184,154,93,.5); }
+.spread-entry h2 { color: #3b1f4d !important; font-weight: 400; font-size: 21px !important; }
+.spread-entry p { color: var(--cardSoft); opacity: 1 !important; }
+.spread-entry-btn { border-color: #b89a5d !important; color: #3b1f4d !important; border-radius: 999px !important; }
+.spread-entry-btn.primary { background: #3b1f4d !important; border-color: #3b1f4d !important; color: #fff !important; font-weight: 400 !important; }
+.spread-banner { background: var(--card) !important; color: var(--cardInk); border-radius: 999px !important; }
+.spread-banner a { color: #3b1f4d !important; }
+.jb-foot { position: relative; z-index: 1; margin-top: 48px; color: var(--soft); font-size: 14px; text-align: center; }
+.jb-foot a { color: var(--gold2); }
+@media (max-width: 560px) { .jb-brand small { display: none; } }
