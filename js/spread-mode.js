@@ -50,7 +50,8 @@
         if (!param) return;
         banner('<span>載入牌陣中…</span>');
         try {
-            await Promise.all([load(SPREAD_HOME + 'tarot-spread.js'), load(SPREAD_HOME + 'tarot-spread.css', true)]);
+            await Promise.all([load(SPREAD_HOME + 'tarot-spread.js'), load(SPREAD_HOME + 'tarot-spread.css', true)])
+                .catch(() => { throw new Error('牌陣模組暫時連不上，請稍後再試'); });
             let spread = null;
             if (param.startsWith('std:')) spread = TarotSpread.STANDARD.find((s) => s.key === param.slice(4)) || null;
             else if (typeof sb !== 'undefined') {
