@@ -161,3 +161,12 @@ async function logout() {
 
 // 頁面載入時初始化
 document.addEventListener('DOMContentLoaded', initAuth);
+
+// 2026-12-09：會員中心還沒開通 Google 登入時，先把 Google 按鈕藏起來（開通後自動出現）
+(async function hideGoogleIfOff() {
+    try {
+        const r = await fetch(SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: SUPABASE_ANON_KEY } });
+        const j = await r.json();
+        if (!(j.external && j.external.google)) document.querySelectorAll('.google-btn').forEach((b) => { b.style.display = 'none'; const d = b.nextElementSibling; if (d && /divider|or/i.test(d.className || '')) d.style.display = 'none'; });
+    } catch (_) {}
+})();
