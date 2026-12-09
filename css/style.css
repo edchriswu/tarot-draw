@@ -1829,3 +1829,11 @@ h1 {
 /* 2026-12-09：儲值整合前先關閉商店購買區 */
 .shop-paused[hidden]{display:none!important}
 .shop-paused-note{margin:16px 0 4px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);line-height:1.6;font-size:14px;text-align:center}
+
+/* 2026-12-09：用自訂牌陣抽牌 */
+.card-count-selector[hidden]{display:none!important}
+.spread-entry{text-align:center;margin:4px 0 10px;font-size:14px}
+.spread-entry a,.spread-banner a{color:#d9c38a}
+.spread-banner{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;align-items:center;margin:0 auto 14px;padding:10px 14px;max-width:560px;border-radius:12px;background:rgba(255,255,255,.06);font-size:14px;text-align:center}
+.spread-layout{max-width:760px;margin:0 auto 20px}
+.pos-tag{display:block;font-size:12px;opacity:.8;margin-bottom:2px}

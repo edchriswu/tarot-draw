@@ -84,9 +84,12 @@ function drawCards() {
     const shuffled = [...availableDeck].sort(() => Math.random() - 0.5);
     const drawn = shuffled.slice(0, selectedCount);
     
-    drawn.forEach(card => {
+    // 用自訂牌陣抽牌時（網址帶 ?spread=），每張牌對應一個卡位
+    const spreadPos = window.currentSpread ? window.currentSpread.positions : null;
+    drawn.forEach((card, i) => {
         const isReversed = Math.random() < 0.5;
-        drawnCards.push({ ...card, isReversed });
+        const pos = spreadPos ? spreadPos[i] : null;
+        drawnCards.push({ ...card, isReversed, position: pos ? pos.meaning : null });
         
         const wrapper = document.createElement('div');
         wrapper.className = `card-wrapper${isReversed ? ' reversed' : ''}`;
@@ -113,7 +116,7 @@ function drawCards() {
                 </div>
             </div>
             <div class="card-name">
-                ${isReversed ? '<span class="reversed-tag">逆</span> ' : ''}${card.name}
+                ${pos ? `<span class="pos-tag">${pos.position}. ${escapeHtml(pos.meaning)}</span>` : ''}${isReversed ? '<span class="reversed-tag">逆</span> ' : ''}${card.name}
             </div>
         `;
         
@@ -128,6 +131,7 @@ function drawCards() {
     
     // 顯示提示
     hoverHint.style.display = 'block';
+    if (window.currentSpread && window.renderSpreadLayout) window.renderSpreadLayout(drawnCards);
     
     // 顯示 AI 解牌按鈕
     // AI 解牌暫停：之後改接共用會員中心再打開
@@ -175,6 +179,7 @@ function resetDraw() {
     hoverHint.style.display = 'none';
     document.getElementById('noteSection').style.display = 'none';
     document.getElementById('aiSection').style.display = 'none';
+    if (window.clearSpreadLayout) window.clearSpreadLayout();
     document.getElementById('aiResult').style.display = 'none';
     drawnCards = [];
     currentReadingId = null;
@@ -205,8 +210,10 @@ async function saveReading(cards, aiInterpretation = null) {
         cards: cards.map(c => ({
             name: c.name,
             file: c.file,
-            isReversed: c.isReversed
+            isReversed: c.isReversed,
+            position: c.position || null
         })),
+        spread_id: (window.currentSpread && window.currentSpread.id) || null,
         note: '',
         ai_interpretation: cleanedAI,
         reading_mode: currentReadingMode,
