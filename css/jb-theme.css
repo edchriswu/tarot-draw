@@ -47,12 +47,9 @@ h1 { font-family: var(--f); font-weight: 400; color: var(--ink); letter-spacing:
 .google-btn { border-radius: 999px !important; font-family: var(--f); }
 .login-form input { border-color: var(--line) !important; background: rgba(0,0,0,.25) !important; font-size: 16px; }
 
-/* 「用牌陣抽牌」：米白牌面卡片 */
-.spread-entry { background: var(--card) !important; color: var(--cardInk); border: 0 !important; border-radius: 14px; box-shadow: 0 16px 30px -14px rgba(0,0,0,.85), inset 0 0 0 1px rgba(184,154,93,.5); }
-.spread-entry h2 { color: #3b1f4d !important; font-weight: 400; font-size: 21px !important; }
-.spread-entry p { color: var(--cardSoft); opacity: 1 !important; }
-.spread-entry-btn { border-color: #b89a5d !important; color: #3b1f4d !important; border-radius: 999px !important; }
-.spread-entry-btn.primary { background: #3b1f4d !important; border-color: #3b1f4d !important; color: #fff !important; font-weight: 400 !important; }
+/* 「牌陣抽牌 →」：一個有框的文字按鈕 */
+.spread-entry { display: table; margin: 0 auto 22px; padding: 9px 26px; min-height: 0; border: 1.5px solid var(--gold) !important; border-radius: 999px; background: none !important; box-shadow: none; color: var(--gold2) !important; text-decoration: none; font-size: 16px; letter-spacing: .1em; text-align: center; max-width: none; }
+.spread-entry:hover { background: rgba(217,178,94,.12) !important; }
 .spread-banner { background: var(--card) !important; color: var(--cardInk); border-radius: 999px !important; }
 .spread-banner a { color: #3b1f4d !important; }
 .jb-foot { position: relative; z-index: 1; margin-top: 48px; color: var(--soft); font-size: 14px; text-align: center; }
