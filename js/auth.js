@@ -50,23 +50,11 @@ function updateUserUI() {
 // 顯示登入彈窗
 function showLoginModal() {
     document.getElementById('loginModal').style.display = 'flex';
-    document.getElementById('registerModal').style.display = 'none';
 }
 
 // 隱藏登入彈窗
 function hideLoginModal() {
     document.getElementById('loginModal').style.display = 'none';
-}
-
-// 顯示註冊彈窗
-function showRegisterModal() {
-    document.getElementById('registerModal').style.display = 'flex';
-    document.getElementById('loginModal').style.display = 'none';
-}
-
-// 隱藏註冊彈窗
-function hideRegisterModal() {
-    document.getElementById('registerModal').style.display = 'none';
 }
 
 // Email 登入：寄一封登入連結到信箱（跟模擬占一樣，不用密碼）
@@ -112,45 +100,6 @@ async function loginWithGoogle() {
     
     if (error) {
         alert('Google 登入失敗：' + error.message);
-    }
-}
-
-// 註冊
-async function register() {
-    if (!isSupabaseConfigured()) {
-        alert('請先設定 Supabase！');
-        return;
-    }
-    
-    const name = document.getElementById('registerName').value;
-    const email = document.getElementById('registerEmail').value;
-    const password = document.getElementById('registerPassword').value;
-    
-    if (!name || !email || !password) {
-        alert('請填寫所有欄位');
-        return;
-    }
-    
-    if (password.length < 6) {
-        alert('密碼至少需要 6 個字元');
-        return;
-    }
-    
-    const { data, error } = await sb.auth.signUp({
-        email,
-        password,
-        options: {
-            data: {
-                name: name
-            }
-        }
-    });
-    
-    if (error) {
-        alert('註冊失敗：' + error.message);
-    } else {
-        hideRegisterModal();
-        alert('註冊成功！請檢查您的電子郵件以驗證帳號。');
     }
 }
 
