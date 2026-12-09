@@ -66,6 +66,8 @@
             selectedCount = spread.card_count; // app.js 的全域變數
             const countSel = document.getElementById('countSelector');
             if (countSel) countSel.hidden = true;
+            const entry = document.getElementById('spreadEntry');
+            if (entry) entry.hidden = true;
             banner(`<span>使用牌陣：<b>${escapeText(spread.name)}</b>（${spread.card_count} 張）</span>
                 <a href="${SPREAD_HOME}">換牌陣</a><a href="${location.pathname}">改回自由抽牌</a>`);
         } catch (e) {
