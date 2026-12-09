@@ -9,14 +9,14 @@ async function initAuth() {
     }
     
     // 檢查現有 session
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await sb.auth.getSession();
     if (session) {
         currentUser = session.user;
         updateUserUI();
     }
     
     // 監聽認證狀態變化
-    supabase.auth.onAuthStateChange((event, session) => {
+    sb.auth.onAuthStateChange((event, session) => {
         if (session) {
             currentUser = session.user;
         } else {
@@ -69,31 +69,24 @@ function hideRegisterModal() {
     document.getElementById('registerModal').style.display = 'none';
 }
 
-// Email 登入
+// Email 登入：寄一封登入連結到信箱（跟模擬占一樣，不用密碼）
 async function login() {
-    if (!isSupabaseConfigured()) {
-        alert('請先設定 Supabase！');
+    const email = document.getElementById('emailInput').value.trim();
+    if (!email) {
+        alert('請輸入電子郵件');
         return;
     }
-    
-    const email = document.getElementById('emailInput').value;
-    const password = document.getElementById('passwordInput').value;
-    
-    if (!email || !password) {
-        alert('請輸入電子郵件和密碼');
-        return;
-    }
-    
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const btn = document.getElementById('emailLoginBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '寄送中…'; }
+    const { error } = await sb.auth.signInWithOtp({
         email,
-        password
+        options: { emailRedirectTo: window.location.origin + '/' }
     });
-    
+    if (btn) { btn.disabled = false; btn.textContent = '寄登入連結給我'; }
     if (error) {
-        alert('登入失敗：' + error.message);
+        alert('寄送失敗：' + error.message);
     } else {
-        hideLoginModal();
-        alert('登入成功！');
+        document.getElementById('emailSentHint').style.display = 'block';
     }
 }
 
@@ -104,10 +97,10 @@ async function loginWithGoogle() {
         return;
     }
     
-    const { data, error } = await supabase.auth.signInWithOAuth({
+    const { data, error } = await sb.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: window.location.origin
+            redirectTo: window.location.origin + '/'
         }
     });
     
@@ -137,7 +130,7 @@ async function register() {
         return;
     }
     
-    const { data, error } = await supabase.auth.signUp({
+    const { data, error } = await sb.auth.signUp({
         email,
         password,
         options: {
@@ -157,7 +150,7 @@ async function register() {
 
 // 登出
 async function logout() {
-    const { error } = await supabase.auth.signOut();
+    const { error } = await sb.auth.signOut();
     if (error) {
         alert('登出失敗：' + error.message);
     } else {

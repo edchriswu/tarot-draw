@@ -84,7 +84,7 @@
         <div class="hover-hint" id="hoverHint" style="display: none;">👆 將滑鼠移到牌卡上查看牌義</div>
         
         <!-- AI 解牌區 -->
-        <div class="ai-section" id="aiSection" style="display: none;">
+        <div class="ai-section" id="aiSection" style="display: none;" hidden>
             <div class="ai-btn-wrapper">
                 <button class="ai-btn" id="aiBtn" onclick="requestAIReading()">
                     🔮 AI 解牌
@@ -128,17 +128,15 @@
             <button class="modal-close" onclick="hideLoginModal()">✕</button>
             <h2>登入</h2>
             <div class="login-form">
-                <input type="email" id="emailInput" placeholder="電子郵件" />
-                <input type="password" id="passwordInput" placeholder="密碼" />
-                <button class="submit-btn" onclick="login()">登入</button>
-                <div class="divider">或</div>
+                <p class="switch-text" style="margin:0 0 12px">和「占卜師模擬」共用同一個帳號</p>
                 <button class="google-btn" onclick="loginWithGoogle()">
                     <img src="https://www.google.com/favicon.ico" alt="Google" width="20">
                     使用 Google 登入
                 </button>
-                <p class="switch-text">
-                    還沒有帳號？<a href="#" onclick="showRegisterModal()">註冊</a>
-                </p>
+                <div class="divider">或</div>
+                <input type="email" id="emailInput" placeholder="電子郵件" />
+                <button class="submit-btn" id="emailLoginBtn" onclick="login()">寄登入連結給我</button>
+                <p class="switch-text" id="emailSentHint" style="display:none">登入連結已寄出，請到信箱點連結，就會回到這裡並完成登入。</p>
             </div>
         </div>
     </div>
@@ -223,6 +221,8 @@
                 </div>
             </div>
             
+            <p class="shop-paused-note">五角星幣和「占卜師模擬」共用同一個錢包。儲值功能正在整合中，開放後會在這裡出現。</p>
+            <div class="shop-paused" hidden>
             <!-- 新手禮包提示 -->
             <div class="welcome-bonus" id="welcomeBonus">
                 <div class="bonus-badge">🎁 新手禮包</div>
@@ -346,6 +346,7 @@
                 <p>🔮 AI 解牌消耗：無牌陣 30 ⭐ / 有牌陣 50 ⭐</p>
             </div>
         </div>
+            </div>
     </div>
 
     <!-- 收費說明彈窗 -->

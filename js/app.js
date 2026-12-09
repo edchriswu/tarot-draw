@@ -130,7 +130,7 @@ function drawCards() {
     hoverHint.style.display = 'block';
     
     // 顯示 AI 解牌按鈕
-    document.getElementById('aiSection').style.display = 'block';
+    // AI 解牌暫停：之後改接共用會員中心再打開
     document.getElementById('aiResult').style.display = 'none';
     document.getElementById('aiBtn').disabled = false;
     document.getElementById('aiBtn').classList.remove('loading');
@@ -215,8 +215,8 @@ async function saveReading(cards, aiInterpretation = null) {
     
     console.log('📝 準備儲存紀錄:', reading);
     
-    const { data, error } = await supabase
-        .from('readings')
+    const { data, error } = await sb
+        .from('draw_readings')
         .insert([reading])
         .select();
     
@@ -242,8 +242,8 @@ async function saveNote() {
     const noteInput = document.getElementById('noteInput');
     const note = noteInput.value.trim();
     
-    const { error } = await supabase
-        .from('readings')
+    const { error } = await sb
+        .from('draw_readings')
         .update({ note: note })
         .eq('id', currentReadingId);
     
@@ -263,8 +263,8 @@ async function saveNote() {
 
 // 更新筆記（在歷史紀錄中編輯）
 async function updateNote(readingId, note) {
-    const { error } = await supabase
-        .from('readings')
+    const { error } = await sb
+        .from('draw_readings')
         .update({ note: note })
         .eq('id', readingId);
     
@@ -379,8 +379,8 @@ async function updateReadingWithAI(readingId, interpretation) {
     // 儲存時去除前後空白
     const cleanedAI = interpretation ? interpretation.trim() : null;
     
-    const { error } = await supabase
-        .from('readings')
+    const { error } = await sb
+        .from('draw_readings')
         .update({ ai_interpretation: cleanedAI })
         .eq('id', readingId);
     
@@ -435,8 +435,8 @@ function hideCalendar() {
 
 // 載入日曆資料
 async function loadCalendarData() {
-    const { data, error } = await supabase
-        .from('readings')
+    const { data, error } = await sb
+        .from('draw_readings')
         .select('*')
         .eq('user_id', currentUser.id)
         .order('created_at', { ascending: false });
@@ -907,22 +907,13 @@ function updateCoinBalanceDisplay() {
     }
 }
 
-// 載入使用者金幣餘額（之後從資料庫讀取）
+// 載入使用者金幣餘額：讀共用錢包（五角星幣，跟模擬占同一個錢包）
 async function loadUserCoins() {
     if (!currentUser || !isSupabaseConfigured()) return;
-    
-    // TODO: 從資料庫讀取金幣餘額和免費次數
-    // const { data, error } = await supabase
-    //     .from('user_coins')
-    //     .select('balance, is_first_purchase, free_ai_readings')
-    //     .eq('user_id', currentUser.id)
-    //     .single();
-    
-    // 暫時使用預設值
-    userCoins = 100; // 新手禮包
-    isFirstPurchase = true;
-    freeAIReadings = 5; // 每月免費 5 次
-    
+    const { data, error } = await sb.rpc('my_coin_balance');
+    userCoins = error ? 0 : (data || 0);
+    isFirstPurchase = false;
+    freeAIReadings = 0;
     updateCoinBalanceDisplay();
     updateAIUsageDisplay();
 }

@@ -1825,3 +1825,7 @@ h1 {
         gap: 3px;
     }
 }
+
+/* 2026-12-09：儲值整合前先關閉商店購買區 */
+.shop-paused[hidden]{display:none!important}
+.shop-paused-note{margin:16px 0 4px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);line-height:1.6;font-size:14px;text-align:center}
