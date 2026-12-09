@@ -55,3 +55,4 @@ h1 { font-family: var(--f); font-weight: 400; color: var(--ink); letter-spacing:
 .jb-foot { position: relative; z-index: 1; margin-top: 48px; color: var(--soft); font-size: 14px; text-align: center; }
 .jb-foot a { color: var(--gold2); }
 @media (max-width: 560px) { .jb-brand small { display: none; } }
+.apple-btn { margin-top: 8px; }

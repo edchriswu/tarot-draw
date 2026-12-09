@@ -90,6 +90,12 @@ async function login() {
     }
 }
 
+// Apple 登入
+async function loginWithApple() {
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'apple', options: { redirectTo: window.location.origin + '/' } });
+    if (error) alert('Apple 登入失敗：' + error.message);
+}
+
 // Google 登入
 async function loginWithGoogle() {
     if (!isSupabaseConfigured()) {
@@ -167,6 +173,9 @@ document.addEventListener('DOMContentLoaded', initAuth);
     try {
         const r = await fetch(SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: SUPABASE_ANON_KEY } });
         const j = await r.json();
-        if (!(j.external && j.external.google)) document.querySelectorAll('.google-btn').forEach((b) => { b.style.display = 'none'; const d = b.nextElementSibling; if (d && /divider|or/i.test(d.className || '')) d.style.display = 'none'; });
+        const e = j.external || {};
+        document.querySelectorAll('.google-btn:not(.apple-btn)').forEach((b) => { if (!e.google) b.style.display = 'none'; });
+        document.querySelectorAll('.apple-btn').forEach((b) => { if (!e.apple) b.style.display = 'none'; });
+        if (!e.google && !e.apple) document.querySelectorAll('.login-form .divider').forEach((d) => { d.style.display = 'none'; });
     } catch (_) {}
 })();
